@@ -1,0 +1,8 @@
+venv/
+.thumbnails/
+book-images/
+*.xlsx
+progress.json
+__pycache__/
+*.pyc
+.DS_Store
