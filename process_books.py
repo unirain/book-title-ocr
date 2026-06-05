@@ -325,6 +325,8 @@ def fill_book_names(client, ocr_model, title_model, progress, workers=DEFAULT_WO
 
 def main():
     parser = argparse.ArgumentParser(description="将书籍封面图片处理为 Excel 表格")
+    parser.add_argument("--input-dir", type=str, default="book-images", help="图片文件夹（默认: book-images）")
+    parser.add_argument("--output", type=str, default="books.xlsx", help="输出 Excel 文件名（默认: books.xlsx）")
     parser.add_argument("--init-only", action="store_true", help="仅 Phase 1: 创建含图片的 Excel")
     parser.add_argument("--names-only", action="store_true", help="仅 Phase 2: 识别书名（需已有 Excel）")
     parser.add_argument("--api-key", type=str, default="", help="SiliconFlow API Key（或设环境变量 SILICONFLOW_API_KEY）")
@@ -336,6 +338,13 @@ def main():
     parser.add_argument("--retry-unrecognized", action="store_true",
                         help="用 VL 模型重新识别「无法识别」的书名（搭配 --model 指定 VL 模型）")
     args = parser.parse_args()
+
+    # 根据参数覆盖全局配置
+    global BOOK_IMAGES_DIR, EXCEL_OUTPUT, PROGRESS_FILE, THUMB_DIR
+    BOOK_IMAGES_DIR = Path(args.input_dir)
+    EXCEL_OUTPUT = Path(args.output)
+    PROGRESS_FILE = Path(args.output).with_suffix(".progress.json")
+    THUMB_DIR = Path(f".thumbnails_{Path(args.output).stem}")
 
     api_key = args.api_key or os.environ.get("SILICONFLOW_API_KEY", "")
 
